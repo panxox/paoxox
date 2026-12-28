@@ -1,0 +1,30 @@
+{
+    "version": "0.20.11",
+    "description": "Open-source native desktop TradingView alternative built with Go + MyGo",
+    "homepage": "https://margbug01.github.io/OpenBar/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/margbug01/OpenBar/releases/download/v0.20.11/OpenBar-v0.20.11-windows-x64.zip",
+            "hash": "841795e1ac909cd484dd64c357468a02eafe8f6bff8897639ab5df7cf14090bb"
+        }
+    },
+    "extract_dir": "OpenBar",
+    "bin": "OpenBar.exe",
+    "shortcuts": [
+        [
+            "OpenBar.exe",
+            "OpenBar"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/margbug01/OpenBar"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/margbug01/OpenBar/releases/download/v$version/OpenBar-v$version-windows-x64.zip"
+            }
+        }
+    }
+}
