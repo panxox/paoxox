@@ -47,8 +47,18 @@ description: Scoop Bucket 维护规则与新增/更新软件 manifest 的 Agent 
    - `.\bin\checkhashes.ps1 <app-name>`（验证下载链接与 hash 匹配）
    - `scoop install .\bucket\<app-name>.json`（可选，实机测试安装与卸载）
 
-### Step 5：按固定模板回复用户
-每次新增或更新软件后，必须使用下方「四、固定回复输出格式」向用户汇报。
+### Step 5：自动提交并推送到 GitHub 仓库
+本地校验通过后，**必须**自动完成提交并推送到远端仓库（无需再询问用户）：
+1. 同步更新 `README.md` 中的软件清单表格（如适用）。
+2. 仅暂存本次任务变更的文件（如 `bucket/<app-name>.json`、`README.md`），严禁暂存或改动无关文件。
+3. 使用规范提交信息：
+   - 新增：`feat(bucket): add <app-name> <version>`
+   - 更新：`chore(bucket): update <app-name> to <version>`
+4. 因仓库启用了 GitHub Actions Excavator 自动追更，推送前先执行 `git pull --rebase origin main`，再执行 `git push origin main`。
+5. 若网络或鉴权原因导致推送失败，必须如实汇报报错与本地 commit hash，不得谎称已推送。
+
+### Step 6：按固定模板回复用户
+每次新增或更新软件并完成推送后，必须使用下方「四、固定回复输出格式」向用户汇报。
 
 ---
 
@@ -126,13 +136,16 @@ description: Scoop Bucket 维护规则与新增/更新软件 manifest 的 Agent 
 | 资产类型 | `<zip / exe / innosetup / msi>`（架构：`<64bit / arm64>`） |
 | SHA-256 | `<hash>`（来源：`<GitHub API digest / 官方 checksum / 本地计算>`） |
 | 自动更新 | `checkver` + `autoupdate` 已配置 |
+| Git 推送 | 已推送至 `origin/main`（commit: `<short-hash>`） |
 
 #### 安装与验证命令
 ```powershell
-# 本地直接测试安装
-scoop install .\bucket\<app-name>.json
+# 从远程 bucket 更新并安装
+scoop update
+scoop install paoxox/<app-name>
 
-# 校验 checkver 与 hash
+# 本地直接测试安装与校验
+scoop install .\bucket\<app-name>.json
 .\bin\checkver.ps1 <app-name>
 .\bin\checkhashes.ps1 <app-name>
 ```

@@ -52,5 +52,15 @@ Follow this runbook whenever adding a new software package to `bucket/` or updat
   - `.\bin\checkhashes.ps1 <app-name>`
   - `.\bin\formatjson.ps1 <app-name>`
 
-### 5. Report in the Fixed Format
+### 5. Commit and Push Automatically
+After validation passes, commit and push automatically without waiting for another prompt:
+- Update the app table in `README.md` when adding a new app.
+- Stage only the files modified for this app (`git add bucket/<app-name>.json README.md`).
+- Commit using `feat(bucket): add <app-name> <version>` (or `chore(bucket): update <app-name> to <version>`).
+- Sync before pushing because Excavator may have committed upstream updates:
+  - `git pull --rebase origin main`
+  - `git push origin main`
+- If push fails, report the exact error and local commit hash.
+
+### 6. Report in the Fixed Format
 Reply to the user strictly following **Section 4 (固定回复输出格式)** of `AGENTS.md`.
