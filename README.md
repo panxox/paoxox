@@ -25,6 +25,7 @@
 | --- | --- | --- |
 | OpenBar | `bucket/openbar.json` | 开源原生桌面 TradingView 替代看图软件（Go + MyGo） |
 | RustGIS | `bucket/rustgis.json` | 纯 Rust 编写的高性能开源跨平台 GIS 软件（含 CLI） |
+| ClearBar | `bucket/clearbar.json` | Windows 11 x64 任务栏美化工具（全透明、液态玻璃、高斯模糊等） |
 
 ## 如何使用
 
