@@ -24,6 +24,7 @@
 | 软件 | Manifest | 说明 |
 | --- | --- | --- |
 | OpenBar | `bucket/openbar.json` | 开源原生桌面 TradingView 替代看图软件（Go + MyGo） |
+| RustGIS | `bucket/rustgis.json` | 纯 Rust 编写的高性能开源跨平台 GIS 软件（含 CLI） |
 
 ## 如何使用
 
