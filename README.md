@@ -27,6 +27,7 @@
 | RustGIS | `bucket/rustgis.json` | 纯 Rust 编写的高性能开源跨平台 GIS 软件（含 CLI） |
 | ClearBar | `bucket/clearbar.json` | Windows 11 x64 任务栏美化工具（全透明、液态玻璃、高斯模糊等） |
 | frame-rust | `bucket/frame-rust.json` | Rust 编写的轻量级 Windows 动态壁纸与桌面小组件引擎（支持 Wallpaper Engine / Live2D） |
+| LiteMonitor | `bucket/litemonitor.json` | 轻量级可定制 Windows 桌面与任务栏硬件性能监控工具（CPU/GPU/内存/网速/FPS/插件） |
 
 ## 如何使用
 
